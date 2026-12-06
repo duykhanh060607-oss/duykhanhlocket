@@ -1,0 +1,14 @@
+#!name=Public Data & RevenueCat Sandbox Handler
+#!desc=Sandbox-only module for public JSON/Header processing + RevenueCat subscription status testing. No real Premium unlocking.
+#!url=https://example.com/local/PublicData_RevenueCat_Sandbox.sgmodule
+
+[Script]
+# Public Data Handler - chỉ xử lý dữ liệu công khai (không đụng RevenueCat)
+PublicDataHandler = type=http-response, pattern=^https:\/\/api\.example\.com\/public\/.*$, script-path=PublicDataHandler.js, requires-body=true, max-size=-1, timeout=30
+
+# RevenueCat Sandbox Tester - CHỈ dùng cho môi trường kiểm thử được cấp quyền
+# Pattern chỉ khớp endpoint sandbox hoặc mock (không khớp production receipts/subscribers thật)
+RevenueCatSandbox = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/v1\/subscribers\/sandbox_.*$, script-path=RevenueCatSandbox.js, requires-body=true, max-size=-1, timeout=30
+
+[MITM]
+hostname = %APPEND% api.example.com, api.revenuecat.com
